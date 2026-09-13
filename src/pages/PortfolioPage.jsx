@@ -246,7 +246,7 @@ export default function PortfolioPage() {
                 </SpecularButton>
 
                 {/* Visit Live Website Link */}
-                {project.liveUrl ? (
+                {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -256,10 +256,6 @@ export default function PortfolioPage() {
                     <span>Visit Live Site</span>
                     <ExternalLink className="w-3.5 h-3.5 text-[#1B64F2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
-                ) : (
-                  <span className="text-[11px] font-semibold text-slate-400 py-1">
-                    Studio Reel Showcase
-                  </span>
                 )}
               </div>
             );
