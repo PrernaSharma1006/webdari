@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, X, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Sparkles, ExternalLink } from 'lucide-react';
 import SpecularButton from '../components/SpecularButton';
 import Masonry from '../components/Masonry';
 
@@ -11,6 +11,7 @@ const PORTFOLIO_PROJECTS = [
     subtitle: 'Media Production & Creative Studio',
     bannerImg: '/portfolio_banner_images/Screenshot (122).png',
     folder: '/portfolio_gehri_media',
+    liveUrl: null,
     images: [
       { id: 'gm-1', img: '/portfolio_gehri_media/Screenshot (121).png', height: 750 },
       { id: 'gm-2', img: '/portfolio_gehri_media/Screenshot (122).png', height: 600 },
@@ -43,6 +44,7 @@ const PORTFOLIO_PROJECTS = [
     subtitle: 'Fitness & Health Supplement Brand',
     bannerImg: '/portfolio_banner_images/Screenshot (101).png',
     folder: '/portfolio_muscle_ignitor',
+    liveUrl: 'https://muscleignitor.com/',
     images: [
       { id: 'mi-1', img: '/portfolio_muscle_ignitor/Screenshot (101).png', height: 650 },
       { id: 'mi-2', img: '/portfolio_muscle_ignitor/Screenshot (102).png', height: 720 },
@@ -68,6 +70,7 @@ const PORTFOLIO_PROJECTS = [
     subtitle: 'Digital Web Application & Platform',
     bannerImg: '/portfolio_banner_images/Screenshot 2026-09-12 225306.png',
     folder: '/portfolio_portiqqo',
+    liveUrl: 'https://portiqqo.vercel.app/',
     images: [
       { id: 'pq-1', img: '/portfolio_portiqqo/Screenshot 2026-09-12 225306.png', height: 680 },
       { id: 'pq-2', img: '/portfolio_portiqqo/Screenshot 2026-09-12 225342.png', height: 740 },
@@ -90,6 +93,7 @@ const PORTFOLIO_PROJECTS = [
     subtitle: 'Agency Infrastructure & Platform',
     bannerImg: '/portfolio_banner_images/Screenshot (112).png',
     folder: '/portfolio_websetu',
+    liveUrl: 'https://webdari.vercel.app/',
     images: [
       { id: 'wd-1', img: '/portfolio_websetu/Screenshot (112).png', height: 660 },
       { id: 'wd-2', img: '/portfolio_websetu/Screenshot (113).png', height: 720 },
@@ -202,44 +206,62 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* 3. Interactive Project Specular Buttons */}
+      {/* 3. Interactive Project Specular Buttons with Live Website Links */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 justify-items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center">
           {PORTFOLIO_PROJECTS.map((project, idx) => {
             const isSelected = idx === selectedProjectIndex;
             return (
-              <SpecularButton
-                key={project.id}
-                size="md"
-                radius={9999}
-                tint="#FFFFFF"
-                tintOpacity={1}
-                blur={0}
-                textColor={isSelected ? '#0F172A' : '#475569'}
-                lineColor="#1B64F2"
-                baseColor="#CBD5E1"
-                intensity={0.9}
-                shineSize={12}
-                shineFade={30}
-                thickness={1.5}
-                speed={0.3}
-                followMouse={true}
-                proximity={250}
-                autoAnimate={false}
-                onClick={() => handleSelectProject(idx)}
-                className={`w-full max-w-[280px] border transition-all duration-300 ${
-                  isSelected 
-                    ? 'border-[#1B64F2] bg-white shadow-md ring-2 ring-[#1B64F2]/20 font-bold scale-[1.02]' 
-                    : 'border-[#E2DCD0] bg-white/90 hover:bg-white hover:border-[#1B64F2]/50 shadow-xs'
-                }`}
-              >
-                <span className="flex items-center gap-2 font-bold tracking-wide">
-                  <span className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                    isSelected ? 'bg-[#1B64F2]' : 'bg-slate-300'
-                  }`} />
-                  <span>{project.title}</span>
-                </span>
-              </SpecularButton>
+              <div key={project.id} className="w-full max-w-[280px] flex flex-col items-center gap-2.5">
+                <SpecularButton
+                  size="md"
+                  radius={9999}
+                  tint="#FFFFFF"
+                  tintOpacity={1}
+                  blur={0}
+                  textColor={isSelected ? '#0F172A' : '#475569'}
+                  lineColor="#1B64F2"
+                  baseColor="#CBD5E1"
+                  intensity={0.9}
+                  shineSize={12}
+                  shineFade={30}
+                  thickness={1.5}
+                  speed={0.3}
+                  followMouse={true}
+                  proximity={250}
+                  autoAnimate={false}
+                  onClick={() => handleSelectProject(idx)}
+                  className={`w-full border transition-all duration-300 ${
+                    isSelected 
+                      ? 'border-[#1B64F2] bg-white shadow-md ring-2 ring-[#1B64F2]/20 font-bold scale-[1.02]' 
+                      : 'border-[#E2DCD0] bg-white/90 hover:bg-white hover:border-[#1B64F2]/50 shadow-xs'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 font-bold tracking-wide">
+                    <span className={`w-2.5 h-2.5 rounded-full transition-colors ${
+                      isSelected ? 'bg-[#1B64F2]' : 'bg-slate-300'
+                    }`} />
+                    <span>{project.title}</span>
+                  </span>
+                </SpecularButton>
+
+                {/* Visit Live Website Link */}
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B64F2] hover:text-blue-700 bg-white hover:bg-blue-50/80 border border-[#1B64F2]/30 px-3.5 py-1.5 rounded-full shadow-xs transition-all duration-200 group"
+                  >
+                    <span>Visit Live Site</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#1B64F2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                ) : (
+                  <span className="text-[11px] font-semibold text-slate-400 py-1">
+                    Studio Reel Showcase
+                  </span>
+                )}
+              </div>
             );
           })}
         </div>
@@ -267,6 +289,18 @@ export default function PortfolioPage() {
               </div>
 
               <div className="flex items-center gap-3">
+                {galleryProject.liveUrl && (
+                  <a
+                    href={galleryProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1B64F2] hover:bg-blue-600 px-3.5 py-1.5 rounded-full shadow-xs transition-colors cursor-pointer group"
+                  >
+                    <span>Visit Live Site</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                )}
+
                 <span className="hidden sm:inline-block text-xs font-extrabold text-[#1B64F2] bg-white border border-[#1B64F2]/30 px-3.5 py-1.5 rounded-full shadow-xs">
                   {galleryProject.subtitle}
                 </span>
