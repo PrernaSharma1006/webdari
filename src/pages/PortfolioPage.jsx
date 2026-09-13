@@ -7,7 +7,7 @@ import Masonry from '../components/Masonry';
 const PORTFOLIO_PROJECTS = [
   {
     id: 'gehri_media',
-    title: 'Gehri Media',
+    title: 'Gaihri Media',
     subtitle: 'Media Production & Creative Studio',
     bannerImg: '/portfolio_banner_images/Screenshot (122).png',
     folder: '/portfolio_gehri_media',
