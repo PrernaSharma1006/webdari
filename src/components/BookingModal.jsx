@@ -550,7 +550,7 @@ export default function BookingModal({ isOpen, onClose, defaultTopic = "Website 
                   </button>
 
                   <a
-                    href={`https://wa.me/918377866258?text=Hi%20WebDari%2C%20I%20just%20scheduled%20a%20free%20meeting%20for%20${encodeURIComponent(formData.topic)}.`}
+                    href={`https://wa.me/918851347754?text=Hi%20WebDari%2C%20I%20just%20scheduled%20a%20free%20meeting%20for%20${encodeURIComponent(formData.topic)}.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2 cursor-pointer"

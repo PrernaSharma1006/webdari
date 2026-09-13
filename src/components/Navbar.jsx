@@ -216,7 +216,7 @@ export default function Navbar() {
 
                     {/* Call Us Option */}
                     <a 
-                      href="tel:+918377866258" 
+                      href="tel:+918851347754" 
                       className="px-3 py-2 rounded-xl hover:bg-[#E8F0FE] hover:text-[#1B64F2] transition-colors flex items-center justify-between group"
                     >
                       <div className="flex items-center gap-2.5">
@@ -225,32 +225,13 @@ export default function Navbar() {
                         </div>
                         <div className="flex flex-col">
                           <span className="text-[11px] font-extrabold text-[#111827]">Direct Call</span>
-                          <span className="text-[9px] text-[#64748B] font-mono">+91 83778 66258</span>
+                          <span className="text-[9px] text-[#64748B] font-mono">+91 88513 47754</span>
                         </div>
                       </div>
                       <ArrowUpRight className="w-3 h-3 text-[#64748B]" />
                     </a>
 
-                    {/* WhatsApp Option 1 */}
-                    <a 
-                      href="https://wa.me/918377866258?text=Hi%20WebDari%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="px-3 py-2 rounded-xl hover:bg-[#E8F0FE] hover:text-[#1B64F2] transition-colors flex items-center justify-between group"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-6 h-6 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600">
-                          <MessageCircle className="w-3 h-3" />
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-[11px] font-extrabold text-[#111827]">WhatsApp 1</span>
-                          <span className="text-[9px] text-emerald-600 font-medium">+91 83778 66258</span>
-                        </div>
-                      </div>
-                      <ArrowUpRight className="w-3 h-3 text-[#64748B]" />
-                    </a>
-
-                    {/* WhatsApp Option 2 */}
+                    {/* WhatsApp Option */}
                     <a 
                       href="https://wa.me/918851347754?text=Hi%20WebDari%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." 
                       target="_blank" 
@@ -262,7 +243,7 @@ export default function Navbar() {
                           <MessageCircle className="w-3 h-3" />
                         </div>
                         <div className="flex flex-col">
-                          <span className="text-[11px] font-extrabold text-[#111827]">WhatsApp 2</span>
+                          <span className="text-[11px] font-extrabold text-[#111827]">WhatsApp Direct</span>
                           <span className="text-[9px] text-emerald-600 font-medium">+91 88513 47754</span>
                         </div>
                       </div>
@@ -337,25 +318,12 @@ export default function Navbar() {
                 </div>
                 
                 <a
-                  href="tel:+918377866258"
+                  href="tel:+918851347754"
                   className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FCFAF6] border border-[#E5DFD3] text-xs font-bold text-[#111827]"
                 >
                   <div className="flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-[#1B64F2]" />
-                    <span>Call: +91 83778 66258</span>
-                  </div>
-                  <ArrowUpRight className="w-3 h-3 text-[#64748B]" />
-                </a>
-
-                <a
-                  href="https://wa.me/918377866258?text=Hi%20WebDari%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#FCFAF6] border border-[#E5DFD3] text-xs font-bold text-[#111827]"
-                >
-                  <div className="flex items-center gap-2">
-                    <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>WhatsApp (83778 66258)</span>
+                    <span>Call: +91 88513 47754</span>
                   </div>
                   <ArrowUpRight className="w-3 h-3 text-[#64748B]" />
                 </a>
@@ -368,7 +336,7 @@ export default function Navbar() {
                 >
                   <div className="flex items-center gap-2">
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>WhatsApp (88513 47754)</span>
+                    <span>WhatsApp (+91 88513 47754)</span>
                   </div>
                   <ArrowUpRight className="w-3 h-3 text-[#64748B]" />
                 </a>
