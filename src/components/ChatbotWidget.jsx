@@ -73,6 +73,8 @@ export default function ChatbotWidget() {
     serviceInterest: 'General Inquiry',
     notes: ''
   });
+  const [fieldErrors, setFieldErrors] = useState({ name: '', phone: '' });
+  const [touched, setTouched] = useState({ name: false, phone: false });
   const [formError, setFormError] = useState('');
   const [inputVal, setInputVal] = useState('');
   const chatBottomRef = useRef(null);
@@ -82,6 +84,50 @@ export default function ChatbotWidget() {
       chatBottomRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isTyping, leadStage]);
+
+  const validateField = (fieldName, val) => {
+    let err = '';
+    if (fieldName === 'name') {
+      const trimmed = val.trim();
+      if (!trimmed) {
+        err = 'Please enter your Name.';
+      } else if (trimmed.length < 2) {
+        err = 'Name must be at least 2 characters.';
+      }
+    } else if (fieldName === 'phone') {
+      const digits = val.replace(/\D/g, '');
+      if (!val.trim()) {
+        err = 'Please enter your Mobile/WhatsApp number.';
+      } else if (digits.length < 10) {
+        err = 'Please enter a valid 10-digit mobile number.';
+      }
+    }
+    return err;
+  };
+
+  const handleNameChange = (e) => {
+    const sanitized = e.target.value.replace(/[^a-zA-Z\s'.]/g, '');
+    setLeadData((prev) => ({ ...prev, name: sanitized }));
+    if (touched.name) {
+      const err = validateField('name', sanitized);
+      setFieldErrors((prev) => ({ ...prev, name: err }));
+    }
+  };
+
+  const handlePhoneChange = (e) => {
+    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+    setLeadData((prev) => ({ ...prev, phone: digitsOnly }));
+    if (touched.phone) {
+      const err = validateField('phone', digitsOnly);
+      setFieldErrors((prev) => ({ ...prev, phone: err }));
+    }
+  };
+
+  const handleBlur = (fieldName) => {
+    setTouched((prev) => ({ ...prev, [fieldName]: true }));
+    const err = validateField(fieldName, leadData[fieldName]);
+    setFieldErrors((prev) => ({ ...prev, [fieldName]: err }));
+  };
 
   const addBotMessage = (text, delay = 450) => {
     setIsTyping(true);
@@ -120,6 +166,8 @@ export default function ChatbotWidget() {
   const handleStartLeadCapture = (service = 'General Inquiry') => {
     setHasInteracted(true);
     setFormError('');
+    setFieldErrors({ name: '', phone: '' });
+    setTouched({ name: false, phone: false });
     addUserMessage("📞 I would like to request a callback / free strategy session.");
     setLeadData((prev) => ({ ...prev, serviceInterest: service }));
     setLeadStage('form');
@@ -128,12 +176,18 @@ export default function ChatbotWidget() {
 
   const handleLeadFormSubmit = async (e) => {
     if (e) e.preventDefault();
-    if (!leadData.name.trim() || !leadData.phone.trim()) {
-      setFormError('Please enter both your Name and Mobile/WhatsApp number.');
+    setTouched({ name: true, phone: true });
+    const nameErr = validateField('name', leadData.name);
+    const phoneErr = validateField('phone', leadData.phone);
+
+    if (nameErr || phoneErr) {
+      setFieldErrors({ name: nameErr, phone: phoneErr });
+      setFormError(nameErr || phoneErr);
       return;
     }
 
     setFormError('');
+    setFieldErrors({ name: '', phone: '' });
     setIsSubmitting(true);
 
     // Compile entire chat history transcript
@@ -173,6 +227,8 @@ export default function ChatbotWidget() {
   const handleResetChat = () => {
     setLeadStage('browsing');
     setLeadData({ name: '', phone: '', email: '', serviceInterest: 'General Inquiry', notes: '' });
+    setFieldErrors({ name: '', phone: '' });
+    setTouched({ name: false, phone: false });
     setFormError('');
     setMessages([
       {
@@ -397,16 +453,24 @@ export default function ChatbotWidget() {
                         1. Your Name & Business <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
-                        <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                        <User className={`w-3.5 h-3.5 absolute left-3 top-2.5 ${fieldErrors.name && touched.name ? 'text-red-500' : 'text-slate-400'}`} />
                         <input
                           type="text"
                           required
                           value={leadData.name}
-                          onChange={(e) => setLeadData((prev) => ({ ...prev, name: e.target.value }))}
+                          onChange={handleNameChange}
+                          onBlur={() => handleBlur('name')}
                           placeholder="e.g. Rahul Sharma / Acme Dental"
-                          className="w-full pl-8.5 pr-3 py-2 bg-white border border-[#E5DFD3] rounded-xl text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1B64F2] focus:ring-2 focus:ring-[#1B64F2]/10 transition-all font-medium"
+                          className={`w-full pl-8.5 pr-3 py-2 bg-white border rounded-xl text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none transition-all font-medium ${
+                            fieldErrors.name && touched.name
+                              ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
+                              : 'border-[#E5DFD3] focus:border-[#1B64F2] focus:ring-2 focus:ring-[#1B64F2]/10'
+                          }`}
                         />
                       </div>
+                      {fieldErrors.name && touched.name && (
+                        <p className="text-[10px] text-red-500 mt-1 font-semibold pl-1">{fieldErrors.name}</p>
+                      )}
                     </div>
 
                     <div>
@@ -414,26 +478,37 @@ export default function ChatbotWidget() {
                         2. Mobile / WhatsApp Number <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
-                        <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                        <Phone className={`w-3.5 h-3.5 absolute left-3 top-2.5 ${fieldErrors.phone && touched.phone ? 'text-red-500' : 'text-slate-400'}`} />
                         <input
                           type="tel"
                           required
+                          maxLength={10}
                           value={leadData.phone}
-                          onChange={(e) => setLeadData((prev) => ({ ...prev, phone: e.target.value }))}
-                          placeholder="e.g. +91 98765 43210"
-                          className="w-full pl-8.5 pr-3 py-2 bg-white border border-[#E5DFD3] rounded-xl text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1B64F2] focus:ring-2 focus:ring-[#1B64F2]/10 transition-all font-medium"
+                          onChange={handlePhoneChange}
+                          onBlur={() => handleBlur('phone')}
+                          placeholder="e.g. 9876543210 (10 digits)"
+                          className={`w-full pl-8.5 pr-3 py-2 bg-white border rounded-xl text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none transition-all font-medium ${
+                            fieldErrors.phone && touched.phone
+                              ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
+                              : 'border-[#E5DFD3] focus:border-[#1B64F2] focus:ring-2 focus:ring-[#1B64F2]/10'
+                          }`}
                         />
                       </div>
+                      {fieldErrors.phone && touched.phone && (
+                        <p className="text-[10px] text-red-500 mt-1 font-semibold pl-1">{fieldErrors.phone}</p>
+                      )}
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-bold text-[#475569] mb-1">
-                        3. What do you need help with?
+                      <label className="block text-[10px] font-bold text-[#475569] mb-1 flex items-center justify-between">
+                        <span>3. What do you need help with?</span>
+                        <span className="text-[9px] text-slate-400">{leadData.notes.length}/300</span>
                       </label>
                       <div className="relative">
                         <MessageSquare className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
                         <textarea
                           rows={2}
+                          maxLength={300}
                           value={leadData.notes}
                           onChange={(e) => setLeadData((prev) => ({ ...prev, notes: e.target.value }))}
                           placeholder="e.g. Custom website, UGC ads, Socials..."
@@ -442,7 +517,7 @@ export default function ChatbotWidget() {
                       </div>
                     </div>
 
-                    {formError && (
+                    {formError && !fieldErrors.name && !fieldErrors.phone && (
                       <p className="text-[10px] text-red-600 font-semibold px-1">{formError}</p>
                     )}
 
@@ -559,6 +634,7 @@ export default function ChatbotWidget() {
               >
                 <input
                   type="text"
+                  maxLength={300}
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
                   placeholder={
