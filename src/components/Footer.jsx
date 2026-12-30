@@ -52,7 +52,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://wa.me/918851347754?text=Hi%20WebDari%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
+                href="https://wa.me/918377866258?text=Hi%20WebDari%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all text-center"
@@ -78,17 +78,17 @@ export default function Footer() {
             {/* Direct Contact Pills */}
             <div className="space-y-2.5 pt-2">
               <a
-                href="tel:+918851347754"
+                href="tel:+918377866258"
                 className="flex items-center gap-3 text-xs text-slate-300 hover:text-white transition-colors group"
               >
                 <div className="w-7 h-7 rounded-lg bg-slate-800 group-hover:bg-[#1B64F2] flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
                   <Phone className="w-3.5 h-3.5" />
                 </div>
-                <span className="font-mono font-medium">Call: +91 88513 47754</span>
+                <span className="font-mono font-medium">Call: +91 83778 66258</span>
               </a>
 
               <a
-                href="https://wa.me/918851347754?text=Hi%20WebDari%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
+                href="https://wa.me/918377866258?text=Hi%20WebDari%2C%20I%20would%20like%20to%20inquire%20about%20your%20services."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 text-xs text-slate-300 hover:text-emerald-400 transition-colors group"
@@ -96,7 +96,7 @@ export default function Footer() {
                 <div className="w-7 h-7 rounded-lg bg-slate-800 group-hover:bg-[#25D366] flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
                   <MessageCircle className="w-3.5 h-3.5" />
                 </div>
-                <span className="font-mono font-medium">WhatsApp: +91 88513 47754</span>
+                <span className="font-mono font-medium">WhatsApp: +91 83778 66258</span>
               </a>
 
               <a
@@ -171,7 +171,7 @@ export default function Footer() {
               </li>
               <li>
                 <a 
-                  href="https://wa.me/918851347754" 
+                  href="https://wa.me/918377866258" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="hover:text-emerald-400 transition-colors flex items-center gap-1.5 group"

@@ -289,7 +289,7 @@ export default function ChatbotWidget() {
       } else if (lower.includes('social') || lower.includes('instagram') || lower.includes('linkedin') || lower.includes('post') || lower.includes('management')) {
         reply = "Our Social Media Handling is 100% done-for-you: we create monthly content plans, design graphics/carousels, shoot viral Reels, write captions, research hashtags, and handle active DM/Comment management all 7 days a week.";
       } else if (lower.includes('contact') || lower.includes('call') || lower.includes('phone') || lower.includes('number') || lower.includes('whatsapp') || lower.includes('talk')) {
-        reply = "You can reach our leadership team directly via:\n📞 Call: +91 88513 47754\n💬 WhatsApp: +91 88513 47754\n✉️ Email: webdarimail@gmail.com\n\nOr click below to request an instant callback!";
+        reply = "You can reach our leadership team directly via:\n📞 Call: +91 83778 66258\n💬 WhatsApp: +91 83778 66258\n✉️ Email: webdarimail@gmail.com\n\nOr click below to request an instant callback!";
       } else if (lower.includes('ecommerce') || lower.includes('d2c') || lower.includes('shop') || lower.includes('payment') || lower.includes('razorpay') || lower.includes('stripe')) {
         reply = "Yes! We build high-converting D2C stores and service catalogs with integrated payment gateways (UPI, Credit/Debit Cards, NetBanking, Razorpay, Stripe) and automated WhatsApp order notifications.";
       } else if (lower.includes('poland') || lower.includes('international') || lower.includes('europe') || lower.includes('us') || lower.includes('uk') || lower.includes('global') || lower.includes('dollar') || lower.includes('euro')) {
@@ -612,7 +612,7 @@ export default function ChatbotWidget() {
                   
                   {/* Direct WhatsApp Instant Action */}
                   <a
-                    href={`https://wa.me/918851347754?text=Hi%20WebDari%2C%20I%20just%20used%20your%20chatbot%20and%20would%20like%20to%20connect%20regarding%20my%20business%20inquiry.`}
+                    href={`https://wa.me/918377866258?text=Hi%20WebDari%2C%20I%20just%20used%20your%20chatbot%20and%20would%20like%20to%20connect%20regarding%20my%20business%20inquiry.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full py-2.5 px-3.5 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-emerald-600 transition-colors flex items-center justify-center gap-2 shadow-xs"

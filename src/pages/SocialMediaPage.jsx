@@ -266,7 +266,7 @@ export default function SocialMediaPage() {
               </button>
 
               <a
-                href="https://wa.me/918851347754?text=Hi%20WebDari%2C%20I%20am%20interested%20in%20your%20Social%20Media%20Handling%20service."
+                href="https://wa.me/918377866258?text=Hi%20WebDari%2C%20I%20am%20interested%20in%20your%20Social%20Media%20Handling%20service."
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-white hover:bg-[#F5F2EB] text-[#0F172A] border border-[#E5DFD3] font-bold text-xs tracking-wide shadow-2xs hover:shadow-md transition-all text-center inline-flex items-center justify-center gap-1.5"
